@@ -1,0 +1,20 @@
+# Optional: run a Home Assistant instance alongside the devcontainer for manual
+# testing of the integration.  Start with:
+#   docker compose -f .devcontainer/docker-compose.yml up -d homeassistant
+
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: ha-dev
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+    volumes:
+      - ha-config:/config
+    environment:
+      - TZ=Europe/Amsterdam
+    privileged: true
+    network_mode: host
+
+volumes:
+  ha-config:
